@@ -1,18 +1,21 @@
 # İşPusula API
+
 ### Görev ve Proje Yönetim Sistemi
 
 ## 1. Proje Hakkında
 
-İşPusula, görevlerin oluşturulması, listelenmesi, görüntülenmesi, güncellenmesi ve silinmesi işlemlerini gerçekleştirmek amacıyla geliştirilmiş bir REST API projesidir.
+İşPusula API, görevlerin oluşturulması, listelenmesi, görüntülenmesi, güncellenmesi ve silinmesi amacıyla geliştirilmiş bir RESTful API projesidir.
 
-Proje, Node.js ve Express.js kullanılarak geliştirilmiştir.
+Proje, Yazılım Mesleki Gelişim Programı Backend Geliştirme Eğitimi kapsamında Node.js ve Express.js kullanılarak geliştirilmiştir.
 
 ## 2. Kullanılan Teknolojiler
 
 - Node.js
 - Express.js
 - JavaScript
+- Nodemon
 - Postman
+- Git ve GitHub
 
 ## 3. Proje Özellikleri
 
@@ -21,52 +24,92 @@ Proje, Node.js ve Express.js kullanılarak geliştirilmiştir.
 - ID numarasına göre görev görüntüleme
 - Mevcut görevleri güncelleme
 - Görev silme
-- HTTP isteklerini Logger Middleware ile kayıt altına alma
+- Logger Middleware kullanımı
+- JSON formatında veri alışverişi
+- Modüler dosya yapısı
+- REST API mimarisi
 
-## 4. Kurulum
+## 4. Proje Dosya Yapısı
 
-Projeyi bilgisayarınıza indirdikten sonra terminalde aşağıdaki komutu çalıştırın:
+- `server.js`: API sunucusunun ana dosyası.
+- `routes/taskRoutes.js`: Görev işlemlerine ait API rotaları.
+- `middleware/logger.js`: Gelen HTTP isteklerinin kayıt altına alınmasını sağlar.
+- `package.json`: Proje bağımlılıkları ve yapılandırmaları.
+- `README.md`: Proje açıklaması ve kullanım kılavuzu.
 
-```bash
-npm install
-```
+## 5. Kurulum
 
-## 5. Projeyi Çalıştırma
+Projeyi GitHub üzerinden bilgisayarınıza indirin.
 
-Terminal üzerinden aşağıdaki komutu çalıştırın:
+`git clone https://github.com/Ahs005/ispusula-api.git`
 
-```bash
-node server.js
-```
+Proje klasörüne giriş yapın.
 
-API aşağıdaki adres üzerinden çalışır:
+`cd ispusula-api`
 
-`http://localhost:3000`
+Gerekli bağımlılıkları yükleyin.
 
-## 6. API Endpointleri
+`npm install`
+
+## 6. Projeyi Çalıştırma
+
+Terminal üzerinden aşağıdaki komutu çalıştırın.
+
+`node server.js`
+
+API aşağıdaki adres üzerinden çalışmaktadır:
+
+http://localhost:3000
+
+## 7. API Endpointleri
 
 | HTTP Metodu | Endpoint | Açıklama |
 |---|---|---|
-| POST | /tasks | Görev oluşturma |
+| POST | /tasks | Yeni görev oluşturma |
 | GET | /tasks | Tüm görevleri listeleme |
-| GET | /tasks/:id | Görev görüntüleme |
+| GET | /tasks/:id | ID ile görev görüntüleme |
 | PUT | /tasks/:id | Görev güncelleme |
 | DELETE | /tasks/:id | Görev silme |
 
-## 7. Logger Middleware
+## 8. Logger Middleware
 
-Logger Middleware, API'ye gelen isteklerin tarihini, HTTP metodunu ve URL bilgisini terminale yazdırır.
+Logger Middleware, API'ye gelen HTTP isteklerinin tarihini, HTTP metodunu ve URL bilgisini terminal ekranına yazdırmaktadır. Bu sayede gelen isteklerin takibi kolaylaşmaktadır.
 
-## 8. Test İşlemleri
+## 9. Test İşlemleri
 
 API'nin CRUD işlemleri Postman kullanılarak test edilmiştir.
 
-Görev oluşturma, listeleme, görüntüleme, güncelleme ve silme işlemleri başarıyla gerçekleştirilmiştir.
+- Görev oluşturma (POST)
+- Görev listeleme (GET)
+- Görev görüntüleme (GET)
+- Görev güncelleme (PUT)
+- Görev silme (DELETE)
 
-## 9. Veri Saklama
+Testler sonucunda görev yönetimi işlemleri başarıyla gerçekleştirilmiştir.
 
-Bu projede görevler geçici olarak bellekte tutulmaktadır. Sunucu yeniden başlatıldığında görev verileri sıfırlanır.
+## 10. Veri Saklama
 
-## 10. Geliştirici
+Bu projede görev verileri geçici olarak bellekte tutulmaktadır. Sunucu yeniden başlatıldığında görev verileri sıfırlanmaktadır.
 
-İşPusula – Görev ve Proje Yönetim Sistemi API
+## 11. Projenin Kazanımları
+
+- Backend geliştirme
+- RESTful API tasarımı
+- CRUD işlemleri
+- HTTP metotlarının kullanımı
+- Middleware geliştirme
+- API test süreçleri
+- Modüler kod geliştirme
+- Git ve GitHub kullanımı
+
+## 12. Proje Bağlantısı
+
+https://github.com/Ahs005/ispusula-api
+
+## 13. Geliştirici
+
+**Ahsen Değirmenci**
+
+Yazılım Mesleki Gelişim Programı
+
+Backend Geliştirme Projesi – İşPusula API
